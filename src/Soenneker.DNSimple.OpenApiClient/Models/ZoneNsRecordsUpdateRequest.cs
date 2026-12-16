@@ -7,33 +7,51 @@ using System.IO;
 using System;
 namespace Soenneker.DNSimple.OpenApiClient.Models
 {
-    /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Soenneker.DNSimple.OpenApiClient.Models.ZoneNsRecordsUpdateRequestAnyOf1"/>, <see cref="global::Soenneker.DNSimple.OpenApiClient.Models.ZoneNsRecordsUpdateRequestAnyOf2"/>
-    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class ZoneNsRecordsUpdateRequest : IComposedTypeWrapper, IParsable
-    , global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder {
-        // Preserve ambiguous union payloads without inventing a discriminator.
-        /// <summary>The complete payload when no unique typed union branch can be selected.</summary>
-        public global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode UnrecognizedValue { get; set; } = null!;
-        public global::System.Collections.Generic.IDictionary<string, object> AdditionalData { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
+    #pragma warning disable CS1591
+    public partial class ZoneNsRecordsUpdateRequest : IAdditionalDataHolder, IParsable
+    #pragma warning restore CS1591
+    , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
+        // Track explicitly assigned nulls separately from absent properties.
+        private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
 
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.DNSimple.OpenApiClient.Models.ZoneNsRecordsUpdateRequestAnyOf1"/></summary>
+        public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
+        {
+            if (parseNode.GetChildNode("ns_names") is null) { _explicitNullValueNsNames = default!; _explicitNullProperties?.Remove("ns_names"); }
+            else if (parseNode.GetChildNode("ns_names") is { } nullNodeNsNames && nullNodeNsNames.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NsNames = null;
+            if (parseNode.GetChildNode("ns_set_ids") is null) { _explicitNullValueNsSetIds = default!; _explicitNullProperties?.Remove("ns_set_ids"); }
+            else if (parseNode.GetChildNode("ns_set_ids") is { } nullNodeNsSetIds && nullNodeNsSetIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NsSetIds = null;
+        }
+
+        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
+        public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>A list of name server names as strings.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.DNSimple.OpenApiClient.Models.ZoneNsRecordsUpdateRequestAnyOf1? ZoneNsRecordsUpdateRequestAnyOf1 { get; set; }
+        public List<string>? NsNames { get => _explicitNullValueNsNames; set { _explicitNullValueNsNames = value; AdditionalData?.Remove("ns_names"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ns_names"); else _explicitNullProperties?.Remove("ns_names"); } }
+        private List<string>? _explicitNullValueNsNames = default!;
 #nullable restore
 #else
-        public global::Soenneker.DNSimple.OpenApiClient.Models.ZoneNsRecordsUpdateRequestAnyOf1 ZoneNsRecordsUpdateRequestAnyOf1 { get; set; }
+        public List<string> NsNames { get => _explicitNullValueNsNames; set { _explicitNullValueNsNames = value; AdditionalData?.Remove("ns_names"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ns_names"); else _explicitNullProperties?.Remove("ns_names"); } }
+        private List<string> _explicitNullValueNsNames = default!;
 #endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.DNSimple.OpenApiClient.Models.ZoneNsRecordsUpdateRequestAnyOf2"/></summary>
+        /// <summary>A list of name server set IDs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.DNSimple.OpenApiClient.Models.ZoneNsRecordsUpdateRequestAnyOf2? ZoneNsRecordsUpdateRequestAnyOf2 { get; set; }
+        public List<int?>? NsSetIds { get => _explicitNullValueNsSetIds; set { _explicitNullValueNsSetIds = value; AdditionalData?.Remove("ns_set_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ns_set_ids"); else _explicitNullProperties?.Remove("ns_set_ids"); } }
+        private List<int?>? _explicitNullValueNsSetIds = default!;
 #nullable restore
 #else
-        public global::Soenneker.DNSimple.OpenApiClient.Models.ZoneNsRecordsUpdateRequestAnyOf2 ZoneNsRecordsUpdateRequestAnyOf2 { get; set; }
+        public List<int?> NsSetIds { get => _explicitNullValueNsSetIds; set { _explicitNullValueNsSetIds = value; AdditionalData?.Remove("ns_set_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ns_set_ids"); else _explicitNullProperties?.Remove("ns_set_ids"); } }
+        private List<int?> _explicitNullValueNsSetIds = default!;
 #endif
+        /// <summary>
+        /// Instantiates a new <see cref="global::Soenneker.DNSimple.OpenApiClient.Models.ZoneNsRecordsUpdateRequest"/> and sets the default values.
+        /// </summary>
+        public ZoneNsRecordsUpdateRequest()
+        {
+            AdditionalData = new Dictionary<string, object>();
+        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -42,22 +60,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Models
         public static global::Soenneker.DNSimple.OpenApiClient.Models.ZoneNsRecordsUpdateRequest CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            var result = new global::Soenneker.DNSimple.OpenApiClient.Models.ZoneNsRecordsUpdateRequest();
-            
-            
-            
-            var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema1899(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema1905(unionPayload) } : null;
-            bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
-            bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
-            int matchingUnionBranches = 0;
-            if (matchesUnionBranch0 != false) matchingUnionBranches++;
-            if (matchesUnionBranch1 != false) matchingUnionBranches++;
-            bool noSelectedUnionBranch = result.ZoneNsRecordsUpdateRequestAnyOf1 == null && result.ZoneNsRecordsUpdateRequestAnyOf2 == null;
-            if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.ZoneNsRecordsUpdateRequestAnyOf1 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.DNSimple.OpenApiClient.Models.ZoneNsRecordsUpdateRequestAnyOf1(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.ZoneNsRecordsUpdateRequestAnyOf2 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.DNSimple.OpenApiClient.Models.ZoneNsRecordsUpdateRequestAnyOf2(), parseNode);
-            if (result.ZoneNsRecordsUpdateRequestAnyOf1 == null && result.ZoneNsRecordsUpdateRequestAnyOf2 == null) result.UnrecognizedValue = unionPayload;
-return result;
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.DNSimple.OpenApiClient.Models.ZoneNsRecordsUpdateRequest(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -65,13 +68,11 @@ return result;
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawFields) { var fields = new global::System.Collections.Generic.Dictionary<string, global::System.Action<IParseNode>>(); foreach (var entry in rawFields.GetValue()) fields[entry.Key] = _ => { }; return fields; }
-
-            if(ZoneNsRecordsUpdateRequestAnyOf1 != null || ZoneNsRecordsUpdateRequestAnyOf2 != null)
+            return new Dictionary<string, Action<IParseNode>>
             {
-                return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ZoneNsRecordsUpdateRequestAnyOf1, ZoneNsRecordsUpdateRequestAnyOf2);
-            }
-            return new Dictionary<string, Action<IParseNode>>();
+                { "ns_names", n => { NsNames = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "ns_set_ids", n => { NsSetIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+            };
         }
         /// <summary>
         /// Serializes information the current object
@@ -79,16 +80,11 @@ return result;
         /// <param name="writer">Serialization writer to use to serialize this model</param>
         public virtual void Serialize(ISerializationWriter writer)
         {
-            if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (ZoneNsRecordsUpdateRequestAnyOf1 == null && ZoneNsRecordsUpdateRequestAnyOf2 == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
-            int selectedUnionBranches = 0;
-            if (ZoneNsRecordsUpdateRequestAnyOf1 != null) selectedUnionBranches++;
-            if (ZoneNsRecordsUpdateRequestAnyOf2 != null) selectedUnionBranches++;
-            if (ZoneNsRecordsUpdateRequestAnyOf1 != null && selectedUnionBranches == 1) { if (ZoneNsRecordsUpdateRequestAnyOf1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, ZoneNsRecordsUpdateRequestAnyOf1); return; }
-            if (ZoneNsRecordsUpdateRequestAnyOf2 != null && selectedUnionBranches == 1) { if (ZoneNsRecordsUpdateRequestAnyOf2 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, ZoneNsRecordsUpdateRequestAnyOf2); return; }
-
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.DNSimple.OpenApiClient.Models.ZoneNsRecordsUpdateRequestAnyOf1>(null, ZoneNsRecordsUpdateRequestAnyOf1, ZoneNsRecordsUpdateRequestAnyOf2);
+            writer.WriteCollectionOfPrimitiveValues<string>("ns_names", NsNames);
+            writer.WriteCollectionOfPrimitiveValues<int?>("ns_set_ids", NsSetIds);
+            if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

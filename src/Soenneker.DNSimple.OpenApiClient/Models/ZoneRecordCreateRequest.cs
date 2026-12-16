@@ -45,17 +45,17 @@ namespace Soenneker.DNSimple.OpenApiClient.Models
         public string Content { get => _explicitNullValueContent; set { _explicitNullValueContent = value; AdditionalData?.Remove("content"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("content"); else _explicitNullProperties?.Remove("content"); } }
         private string _explicitNullValueContent = default!;
 #endif
-        /// <summary>The integrated_zones property</summary>
+        /// <summary>Optional set of IDs identifying the zones where the record should be created. If not specified, the record creation will be applied to the DNSimple zone and all integrated zones that support the record type. If specified, &quot;dnsimple&quot; must be included to create the record in the DNSimple zone.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<int?>? IntegratedZones { get => _explicitNullValueIntegratedZones; set { _explicitNullValueIntegratedZones = value; AdditionalData?.Remove("integrated_zones"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("integrated_zones"); else _explicitNullProperties?.Remove("integrated_zones"); } }
-        private List<int?>? _explicitNullValueIntegratedZones = default!;
+        public List<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>? IntegratedZones { get => _explicitNullValueIntegratedZones; set { _explicitNullValueIntegratedZones = value; AdditionalData?.Remove("integrated_zones"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("integrated_zones"); else _explicitNullProperties?.Remove("integrated_zones"); } }
+        private List<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>? _explicitNullValueIntegratedZones = default!;
 #nullable restore
 #else
-        public List<int?> IntegratedZones { get => _explicitNullValueIntegratedZones; set { _explicitNullValueIntegratedZones = value; AdditionalData?.Remove("integrated_zones"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("integrated_zones"); else _explicitNullProperties?.Remove("integrated_zones"); } }
-        private List<int?> _explicitNullValueIntegratedZones = default!;
+        public List<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode> IntegratedZones { get => _explicitNullValueIntegratedZones; set { _explicitNullValueIntegratedZones = value; AdditionalData?.Remove("integrated_zones"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("integrated_zones"); else _explicitNullProperties?.Remove("integrated_zones"); } }
+        private List<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode> _explicitNullValueIntegratedZones = default!;
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>The record name, without the domain. The domain will be automatically appended. Use an empty string to create a record for the apex.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
@@ -68,7 +68,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Models
         /// <summary>The priority property</summary>
         public int? Priority { get => _explicitNullValuePriority; set { _explicitNullValuePriority = value; AdditionalData?.Remove("priority"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("priority"); else _explicitNullProperties?.Remove("priority"); } }
         private int? _explicitNullValuePriority = default!;
-        /// <summary>The regions property</summary>
+        /// <summary>Optional set of [regions](#ZoneRecordRegions)</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.DNSimple.OpenApiClient.Models.ZoneRecordRegion?>? Regions { get => _explicitNullValueRegions; set { _explicitNullValueRegions = value; AdditionalData?.Remove("regions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("regions"); else _explicitNullProperties?.Remove("regions"); } }
@@ -111,7 +111,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "content", n => { Content = n.GetStringValue(); } },
-                { "integrated_zones", n => { IntegratedZones = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "integrated_zones", n => { IntegratedZones = n.GetCollectionOfObjectValues<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "priority", n => { Priority = n.GetIntValue(); } },
                 { "regions", n => { Regions = n.GetCollectionOfEnumValues<global::Soenneker.DNSimple.OpenApiClient.Models.ZoneRecordRegion>()?.AsList(); } },
@@ -127,7 +127,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("content", Content);
-            writer.WriteCollectionOfPrimitiveValues<int?>("integrated_zones", IntegratedZones);
+            writer.WriteCollectionOfObjectValues<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>("integrated_zones", IntegratedZones);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("priority", Priority);
             writer.WriteCollectionOfEnumValues<global::Soenneker.DNSimple.OpenApiClient.Models.ZoneRecordRegion>("regions", Regions);

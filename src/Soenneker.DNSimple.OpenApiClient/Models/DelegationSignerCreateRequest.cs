@@ -31,7 +31,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The algorithm property</summary>
+        /// <summary>DNSSEC algorithms defined in http://www.iana.org/assignments/dns-sec-alg-numbers/dns-sec-alg-numbers.xhtml - pass the Number value as a string (i.e. &quot;8&quot;).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Algorithm { get => _explicitNullValueAlgorithm; set { _explicitNullValueAlgorithm = value; AdditionalData?.Remove("algorithm"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("algorithm"); else _explicitNullProperties?.Remove("algorithm"); } }
@@ -41,7 +41,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Models
         public string Algorithm { get => _explicitNullValueAlgorithm; set { _explicitNullValueAlgorithm = value; AdditionalData?.Remove("algorithm"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("algorithm"); else _explicitNullProperties?.Remove("algorithm"); } }
         private string _explicitNullValueAlgorithm = default!;
 #endif
-        /// <summary>The digest property</summary>
+        /// <summary>**Required if TLD requires DS data** The hexidecimal representation of the digest of the corresponding DNSKEY record.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Digest { get => _explicitNullValueDigest; set { _explicitNullValueDigest = value; AdditionalData?.Remove("digest"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("digest"); else _explicitNullProperties?.Remove("digest"); } }
@@ -51,7 +51,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Models
         public string Digest { get => _explicitNullValueDigest; set { _explicitNullValueDigest = value; AdditionalData?.Remove("digest"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("digest"); else _explicitNullProperties?.Remove("digest"); } }
         private string _explicitNullValueDigest = default!;
 #endif
-        /// <summary>The digest_type property</summary>
+        /// <summary>**Required if TLD requires DS data** DNSSEC digest types defined in http://www.iana.org/assignments/ds-rr-types/ds-rr-types.xhtml - pass the Number value as string (i.e. &quot;2&quot;).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DigestType { get => _explicitNullValueDigestType; set { _explicitNullValueDigestType = value; AdditionalData?.Remove("digest_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("digest_type"); else _explicitNullProperties?.Remove("digest_type"); } }
@@ -61,7 +61,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Models
         public string DigestType { get => _explicitNullValueDigestType; set { _explicitNullValueDigestType = value; AdditionalData?.Remove("digest_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("digest_type"); else _explicitNullProperties?.Remove("digest_type"); } }
         private string _explicitNullValueDigestType = default!;
 #endif
-        /// <summary>The keytag property</summary>
+        /// <summary>**Required if TLD requires DS data** A keytag that references the corresponding DNSKEY record.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Keytag { get => _explicitNullValueKeytag; set { _explicitNullValueKeytag = value; AdditionalData?.Remove("keytag"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("keytag"); else _explicitNullProperties?.Remove("keytag"); } }
@@ -71,7 +71,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Models
         public string Keytag { get => _explicitNullValueKeytag; set { _explicitNullValueKeytag = value; AdditionalData?.Remove("keytag"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("keytag"); else _explicitNullProperties?.Remove("keytag"); } }
         private string _explicitNullValueKeytag = default!;
 #endif
-        /// <summary>The public_key property</summary>
+        /// <summary>**Required if TLD requires KEY data** A public key that references the corresponding DNSKEY record.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PublicKey { get => _explicitNullValuePublicKey; set { _explicitNullValuePublicKey = value; AdditionalData?.Remove("public_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("public_key"); else _explicitNullProperties?.Remove("public_key"); } }

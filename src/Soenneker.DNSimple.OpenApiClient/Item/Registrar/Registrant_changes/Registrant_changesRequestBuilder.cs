@@ -85,6 +85,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Item.Registrar.Registrant_changes
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.DNSimple.OpenApiClient.Models.Value400Response">When receiving a 400 status code</exception>
+        /// <exception cref="global::Soenneker.DNSimple.OpenApiClient.Models.Value401Response">When receiving a 401 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.DNSimple.OpenApiClient.Models.CreateRegistrantChangeSuccessResponse?> PostAsync(global::Soenneker.DNSimple.OpenApiClient.Models.RegistrantChangeCreateRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -99,6 +100,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Item.Registrar.Registrant_changes
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "400", global::Soenneker.DNSimple.OpenApiClient.Models.Value400Response.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.DNSimple.OpenApiClient.Models.Value401Response.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
@@ -183,7 +185,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Item.Registrar.Registrant_changes
             /// <summary>Sort results. Default sorting is by id.</summary>
             [QueryParameter("sort")]
             public global::Soenneker.DNSimple.OpenApiClient.Models.SortRegistrantChanges? Sort { get; set; }
-            /// <summary>Only include results with a state field exactly matching the given string</summary>
+            /// <summary>Filter by state. Valid values: `new`, `pending`, `completed`, `cancelling`, `cancelled`. Defaults to open states (`new`, `pending`) if not specified.</summary>
             [QueryParameter("state")]
             public global::Soenneker.DNSimple.OpenApiClient.Models.FilterRegistrantChangeState? State { get; set; }
         }

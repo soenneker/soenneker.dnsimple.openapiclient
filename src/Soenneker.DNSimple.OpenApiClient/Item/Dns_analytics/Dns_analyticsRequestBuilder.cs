@@ -34,11 +34,13 @@ namespace Soenneker.DNSimple.OpenApiClient.Item.Dns_analytics
         {
         }
         /// <summary>
-        /// Queries and returns DNS Analytics data available for the provided query parameters. This API is currently in Public Beta. During the Public Beta period, changes may occur at any time.
+        /// Queries and returns DNS Analytics data available for the provided query parameters:
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.DNSimple.OpenApiClient.Models.QueryDnsAnalytics200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Soenneker.DNSimple.OpenApiClient.Models.Value400Response">When receiving a 400 status code</exception>
+        /// <exception cref="global::Soenneker.DNSimple.OpenApiClient.Models.Value401Response">When receiving a 401 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.DNSimple.OpenApiClient.Models.QueryDnsAnalytics200Response?> GetAsync(Action<RequestConfiguration<global::Soenneker.DNSimple.OpenApiClient.Item.Dns_analytics.Dns_analyticsRequestBuilder.Dns_analyticsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -49,10 +51,17 @@ namespace Soenneker.DNSimple.OpenApiClient.Item.Dns_analytics
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Soenneker.DNSimple.OpenApiClient.Models.QueryDnsAnalytics200Response>(requestInfo, global::Soenneker.DNSimple.OpenApiClient.Models.QueryDnsAnalytics200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Soenneker.DNSimple.OpenApiClient.Models.Value400Response.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.DNSimple.OpenApiClient.Models.Value401Response.CreateFromDiscriminatorValue },
+                { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
+                { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Soenneker.DNSimple.OpenApiClient.Models.QueryDnsAnalytics200Response>(requestInfo, global::Soenneker.DNSimple.OpenApiClient.Models.QueryDnsAnalytics200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Queries and returns DNS Analytics data available for the provided query parameters. This API is currently in Public Beta. During the Public Beta period, changes may occur at any time.
+        /// Queries and returns DNS Analytics data available for the provided query parameters:
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -80,24 +89,24 @@ namespace Soenneker.DNSimple.OpenApiClient.Item.Dns_analytics
             return new global::Soenneker.DNSimple.OpenApiClient.Item.Dns_analytics.Dns_analyticsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Queries and returns DNS Analytics data available for the provided query parameters. This API is currently in Public Beta. During the Public Beta period, changes may occur at any time.
+        /// Queries and returns DNS Analytics data available for the provided query parameters:
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Dns_analyticsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Only include results before the given date. Format is ISO8601 (YYYY-MM-DD). It can be a max of 31 days away from the start_date. If omitted, it defaults to 1 day ago.</summary>
+            /// <summary>Only include results up to the provided date. Defaults to the day before the current date. The date is **inclusive**, and must be provided in **ISO 8601 format** (e.g. `2024-08-01`).</summary>
             [QueryParameter("end_date")]
             public Date? EndDate { get; set; }
-            /// <summary>How to group the results of the account&apos;s DNS analytics. No groupings will be applied by default unless specified. Multiple groupings can be provided, separated by a comma. Applying groupings to the query will add columns to the response payload.</summary>
+            /// <summary>How to group the rows: `zone_name` groups rows by zone name, `date` groups rows by date. No groupings will be applied by default unless specified. Multiple groupings can be provided, separated by a comma. Applying groupings to the query will add columns to the response payload.</summary>
             [QueryParameter("groupings")]
             public global::Soenneker.DNSimple.OpenApiClient.Models.QueryDnsAnalyticsGroupingsParameter? Groupings { get; set; }
             /// <summary>The page of the results requested. Defaults to 1.</summary>
             [QueryParameter("page")]
             public int? Page { get; set; }
-            /// <summary>The amount of rows to return in each page. The default is usually 100. There are endpoints that override this default to accommodate specific use cases.</summary>
+            /// <summary>The amount of rows to return in each page. The default is 1,000, and the maximum is 10,000. See the [main guide](/v2/#pagination).</summary>
             [QueryParameter("per_page")]
             public int? PerPage { get; set; }
-            /// <summary>Sort results. Default sorting policy is by ascending date, then ascending zone_name.</summary>
+            /// <summary>The default sorting policy is by ascending `date`, then ascending `zone_name`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("sort")]
@@ -107,7 +116,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Item.Dns_analytics
             [QueryParameter("sort")]
             public string Sort { get; set; }
 #endif
-            /// <summary>Only include results after the given date. Format is ISO8601 (YYYY-MM-DD). It can be a max of 31 days away from the end_date. If omitted, it defaults to 31 days ago.</summary>
+            /// <summary>Only include results starting from the provided date. Defaults to 31 days before the current date. The date is **inclusive**, and must be provided in **ISO 8601 format** (e.g. `2024-08-01`).</summary>
             [QueryParameter("start_date")]
             public Date? StartDate { get; set; }
         }

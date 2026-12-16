@@ -6,6 +6,7 @@ using Soenneker.DNSimple.OpenApiClient.Item.Billing;
 using Soenneker.DNSimple.OpenApiClient.Item.Contacts;
 using Soenneker.DNSimple.OpenApiClient.Item.Dns_analytics;
 using Soenneker.DNSimple.OpenApiClient.Item.Domains;
+using Soenneker.DNSimple.OpenApiClient.Item.Platform;
 using Soenneker.DNSimple.OpenApiClient.Item.Pushes;
 using Soenneker.DNSimple.OpenApiClient.Item.Registrar;
 using Soenneker.DNSimple.OpenApiClient.Item.Secondary_dns;
@@ -44,6 +45,11 @@ namespace Soenneker.DNSimple.OpenApiClient.Item
         public global::Soenneker.DNSimple.OpenApiClient.Item.Domains.DomainsRequestBuilder Domains
         {
             get => new global::Soenneker.DNSimple.OpenApiClient.Item.Domains.DomainsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The platform property</summary>
+        public global::Soenneker.DNSimple.OpenApiClient.Item.Platform.PlatformRequestBuilder Platform
+        {
+            get => new global::Soenneker.DNSimple.OpenApiClient.Item.Platform.PlatformRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The pushes property</summary>
         public global::Soenneker.DNSimple.OpenApiClient.Item.Pushes.PushesRequestBuilder Pushes

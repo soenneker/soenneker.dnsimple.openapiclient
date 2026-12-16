@@ -19,7 +19,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Item.Zones
     public partial class ZonesRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.DNSimple.OpenApiClient.item.zones.item collection</summary>
-        /// <param name="position">The zone name</param>
+        /// <param name="position">The zone name or id</param>
         /// <returns>A <see cref="global::Soenneker.DNSimple.OpenApiClient.Item.Zones.Item.WithZoneItemRequestBuilder"/></returns>
         public global::Soenneker.DNSimple.OpenApiClient.Item.Zones.Item.WithZoneItemRequestBuilder this[string position]
         {
@@ -52,6 +52,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Item.Zones
         /// <returns>A <see cref="global::Soenneker.DNSimple.OpenApiClient.Models.ListZones200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Soenneker.DNSimple.OpenApiClient.Models.Value401Response">When receiving a 401 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.DNSimple.OpenApiClient.Models.ListZones200Response?> GetAsync(Action<RequestConfiguration<global::Soenneker.DNSimple.OpenApiClient.Item.Zones.ZonesRequestBuilder.ZonesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -62,7 +63,13 @@ namespace Soenneker.DNSimple.OpenApiClient.Item.Zones
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Soenneker.DNSimple.OpenApiClient.Models.ListZones200Response>(requestInfo, global::Soenneker.DNSimple.OpenApiClient.Models.ListZones200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "401", global::Soenneker.DNSimple.OpenApiClient.Models.Value401Response.CreateFromDiscriminatorValue },
+                { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
+                { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Soenneker.DNSimple.OpenApiClient.Models.ListZones200Response>(requestInfo, global::Soenneker.DNSimple.OpenApiClient.Models.ListZones200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Lists the zones in the account.
@@ -98,7 +105,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Item.Zones
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ZonesRequestBuilderGetQueryParameters 
         {
-            /// <summary>Only include results with a name field containing the given string</summary>
+            /// <summary>Only include zones containing given string</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("name_like")]
@@ -108,7 +115,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Item.Zones
             [QueryParameter("name_like")]
             public string NameLike { get; set; }
 #endif
-            /// <summary>Sort results. Default sorting is by name ascending.</summary>
+            /// <summary>The default sorting policy is by ascending `name`.</summary>
             [QueryParameter("sort")]
             public global::Soenneker.DNSimple.OpenApiClient.Models.SortZones? Sort { get; set; }
         }

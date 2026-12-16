@@ -29,7 +29,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The certificate alternate names</summary>
+        /// <summary>The certificate _alternate names_. Default: `[]`. Example: `[&quot;docs.example.com&quot;, &quot;status.example.com&quot;]`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? AlternateNames { get => _explicitNullValueAlternateNames; set { _explicitNullValueAlternateNames = value; AdditionalData?.Remove("alternate_names"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("alternate_names"); else _explicitNullProperties?.Remove("alternate_names"); } }
@@ -39,10 +39,10 @@ namespace Soenneker.DNSimple.OpenApiClient.Models
         public List<string> AlternateNames { get => _explicitNullValueAlternateNames; set { _explicitNullValueAlternateNames = value; AdditionalData?.Remove("alternate_names"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("alternate_names"); else _explicitNullProperties?.Remove("alternate_names"); } }
         private List<string> _explicitNullValueAlternateNames = default!;
 #endif
-        /// <summary>Enable the auto-renewal of the certificate</summary>
+        /// <summary>Set to true to enable the auto-renewal of the certificate. Default: `false`.</summary>
         public bool? AutoRenew { get => _explicitNullValueAutoRenew; set { _explicitNullValueAutoRenew = value; AdditionalData?.Remove("auto_renew"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_renew"); else _explicitNullProperties?.Remove("auto_renew"); } }
         private bool? _explicitNullValueAutoRenew = default!;
-        /// <summary>The certificate name</summary>
+        /// <summary>The certificate name. Default: `&quot;www&quot;`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
@@ -52,7 +52,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
-        /// <summary>Optional string to determine the signature algorithm to be used. Either `ECDSA` or `RSA`</summary>
+        /// <summary>Optional string to determine the signature algorithm to be used. Either `ECDSA` or `RSA`, defaults to `ECDSA`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SignatureAlgorithm { get => _explicitNullValueSignatureAlgorithm; set { _explicitNullValueSignatureAlgorithm = value; AdditionalData?.Remove("signature_algorithm"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("signature_algorithm"); else _explicitNullProperties?.Remove("signature_algorithm"); } }

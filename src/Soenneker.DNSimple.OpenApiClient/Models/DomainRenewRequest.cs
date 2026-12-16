@@ -25,7 +25,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The period property</summary>
+        /// <summary>The number of years. Unless specified it will default to whatever value is set for the TLD.</summary>
         public int? Period { get => _explicitNullValuePeriod; set { _explicitNullValuePeriod = value; AdditionalData?.Remove("period"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("period"); else _explicitNullProperties?.Remove("period"); } }
         private int? _explicitNullValuePeriod = default!;
         /// <summary>Required as confirmation of the price, only if the domain is premium.</summary>

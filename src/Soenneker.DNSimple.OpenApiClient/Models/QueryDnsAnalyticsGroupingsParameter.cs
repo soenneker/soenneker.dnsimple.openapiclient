@@ -12,10 +12,6 @@ namespace Soenneker.DNSimple.OpenApiClient.Models
         #pragma warning disable CS1591
         Date,
         #pragma warning restore CS1591
-        [EnumMember(Value = "volume")]
-        #pragma warning disable CS1591
-        Volume,
-        #pragma warning restore CS1591
         [EnumMember(Value = "zone_name")]
         #pragma warning disable CS1591
         ZoneName,

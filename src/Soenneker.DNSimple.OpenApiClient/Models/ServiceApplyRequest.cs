@@ -17,10 +17,22 @@ namespace Soenneker.DNSimple.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("settings") is null) { _explicitNullValueSettings = default!; _explicitNullProperties?.Remove("settings"); }
+            else if (parseNode.GetChildNode("settings") is { } nullNodeSettings && nullNodeSettings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Settings = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Optional hash of settings for some specific services, corresponding to the [service fields](https://github.com/aetrion/dnsimple-services#fields). For instance, [Heroku requires a `settings[app]` setting](https://github.com/aetrion/dnsimple-services/blob/master/services/heroku/config.json#L8-L14).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.DNSimple.OpenApiClient.Models.ServiceApplyRequestSettingsProperty? Settings { get => _explicitNullValueSettings; set { _explicitNullValueSettings = value; AdditionalData?.Remove("settings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("settings"); else _explicitNullProperties?.Remove("settings"); } }
+        private global::Soenneker.DNSimple.OpenApiClient.Models.ServiceApplyRequestSettingsProperty? _explicitNullValueSettings = default!;
+#nullable restore
+#else
+        public global::Soenneker.DNSimple.OpenApiClient.Models.ServiceApplyRequestSettingsProperty Settings { get => _explicitNullValueSettings; set { _explicitNullValueSettings = value; AdditionalData?.Remove("settings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("settings"); else _explicitNullProperties?.Remove("settings"); } }
+        private global::Soenneker.DNSimple.OpenApiClient.Models.ServiceApplyRequestSettingsProperty _explicitNullValueSettings = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.DNSimple.OpenApiClient.Models.ServiceApplyRequest"/> and sets the default values.
         /// </summary>
@@ -46,6 +58,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "settings", n => { Settings = n.GetObjectValue<global::Soenneker.DNSimple.OpenApiClient.Models.ServiceApplyRequestSettingsProperty>(global::Soenneker.DNSimple.OpenApiClient.Models.ServiceApplyRequestSettingsProperty.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -55,6 +68,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.DNSimple.OpenApiClient.Models.ServiceApplyRequestSettingsProperty>("settings", Settings);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

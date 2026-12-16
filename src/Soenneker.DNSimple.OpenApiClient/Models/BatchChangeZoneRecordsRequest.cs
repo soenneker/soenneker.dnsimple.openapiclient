@@ -27,7 +27,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Zone records to create</summary>
+        /// <summary>Optional. Array of zone records to create</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.DNSimple.OpenApiClient.Models.BatchChangeZoneRecordsRequestCreatesItem>? Creates { get => _explicitNullValueCreates; set { _explicitNullValueCreates = value; AdditionalData?.Remove("creates"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("creates"); else _explicitNullProperties?.Remove("creates"); } }
@@ -37,7 +37,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Models
         public List<global::Soenneker.DNSimple.OpenApiClient.Models.BatchChangeZoneRecordsRequestCreatesItem> Creates { get => _explicitNullValueCreates; set { _explicitNullValueCreates = value; AdditionalData?.Remove("creates"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("creates"); else _explicitNullProperties?.Remove("creates"); } }
         private List<global::Soenneker.DNSimple.OpenApiClient.Models.BatchChangeZoneRecordsRequestCreatesItem> _explicitNullValueCreates = default!;
 #endif
-        /// <summary>Zone record IDs to delete</summary>
+        /// <summary>Optional. Array of zone record IDs to delete</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.DNSimple.OpenApiClient.Models.BatchChangeZoneRecordsRequestDeletesItem>? Deletes { get => _explicitNullValueDeletes; set { _explicitNullValueDeletes = value; AdditionalData?.Remove("deletes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deletes"); else _explicitNullProperties?.Remove("deletes"); } }
@@ -47,7 +47,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Models
         public List<global::Soenneker.DNSimple.OpenApiClient.Models.BatchChangeZoneRecordsRequestDeletesItem> Deletes { get => _explicitNullValueDeletes; set { _explicitNullValueDeletes = value; AdditionalData?.Remove("deletes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deletes"); else _explicitNullProperties?.Remove("deletes"); } }
         private List<global::Soenneker.DNSimple.OpenApiClient.Models.BatchChangeZoneRecordsRequestDeletesItem> _explicitNullValueDeletes = default!;
 #endif
-        /// <summary>Zone records to update</summary>
+        /// <summary>Optional. Array of zone records to update</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.DNSimple.OpenApiClient.Models.BatchChangeZoneRecordsRequestUpdatesItem>? Updates { get => _explicitNullValueUpdates; set { _explicitNullValueUpdates = value; AdditionalData?.Remove("updates"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("updates"); else _explicitNullProperties?.Remove("updates"); } }

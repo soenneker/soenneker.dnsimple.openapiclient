@@ -97,10 +97,10 @@ namespace Soenneker.DNSimple.OpenApiClient.Item.Billing.Charges
             /// <summary>Only include results before the given date. Format is ISO8601 (YYYY-MM-DD).</summary>
             [QueryParameter("end_date")]
             public Date? EndDate { get; set; }
-            /// <summary>Sort results. Default sorting is by invoiced ascending.</summary>
+            /// <summary>The default sorting policy is by ascending `invoiced`.</summary>
             [QueryParameter("sort")]
             public global::Soenneker.DNSimple.OpenApiClient.Models.SortCharges? Sort { get; set; }
-            /// <summary>Only include results after the given date. Format is ISO8601 (YYYY-MM-DD).</summary>
+            /// <summary>Only include results after the given date. Format is ISO8601 (YYYY-MM-DD). The default period is the last 1 year.</summary>
             [QueryParameter("start_date")]
             public Date? StartDate { get; set; }
         }

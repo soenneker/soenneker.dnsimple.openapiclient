@@ -34,14 +34,13 @@ namespace Soenneker.DNSimple.OpenApiClient.Item.Domains.Research.Status
         {
         }
         /// <summary>
-        /// Research a domain name for availability and registration status information.
+        /// Research a domain name for availability and registration status information.This endpoint provides information about a domain&apos;s availability status, including whether it&apos;s available for registration, already registered, or has other restrictions that prevent registration.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.DNSimple.OpenApiClient.Models.GetDomainsResearchStatus200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.DNSimple.OpenApiClient.Models.Value400Response">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.DNSimple.OpenApiClient.Models.Value401Response">When receiving a 401 status code</exception>
-        /// <exception cref="global::Soenneker.DNSimple.OpenApiClient.Models.Value429Response">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.DNSimple.OpenApiClient.Models.GetDomainsResearchStatus200Response?> GetAsync(Action<RequestConfiguration<global::Soenneker.DNSimple.OpenApiClient.Item.Domains.Research.Status.StatusRequestBuilder.StatusRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -56,14 +55,13 @@ namespace Soenneker.DNSimple.OpenApiClient.Item.Domains.Research.Status
             {
                 { "400", global::Soenneker.DNSimple.OpenApiClient.Models.Value400Response.CreateFromDiscriminatorValue },
                 { "401", global::Soenneker.DNSimple.OpenApiClient.Models.Value401Response.CreateFromDiscriminatorValue },
-                { "429", global::Soenneker.DNSimple.OpenApiClient.Models.Value429Response.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Soenneker.DNSimple.OpenApiClient.Models.GetDomainsResearchStatus200Response>(requestInfo, global::Soenneker.DNSimple.OpenApiClient.Models.GetDomainsResearchStatus200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Research a domain name for availability and registration status information.
+        /// Research a domain name for availability and registration status information.This endpoint provides information about a domain&apos;s availability status, including whether it&apos;s available for registration, already registered, or has other restrictions that prevent registration.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -91,7 +89,7 @@ namespace Soenneker.DNSimple.OpenApiClient.Item.Domains.Research.Status
             return new global::Soenneker.DNSimple.OpenApiClient.Item.Domains.Research.Status.StatusRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Research a domain name for availability and registration status information.
+        /// Research a domain name for availability and registration status information.This endpoint provides information about a domain&apos;s availability status, including whether it&apos;s available for registration, already registered, or has other restrictions that prevent registration.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class StatusRequestBuilderGetQueryParameters 
