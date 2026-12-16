@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.DNSimple.OpenApiClient.Models
 {
+    /// <summary>The code of a region. `FRA` is retired. You can&apos;t assign a record to `FRA`, but a record that is already assigned to it keeps it until DNSimple moves the record to `AMS`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum ZoneRecordRegion
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "global")]
         #pragma warning disable CS1591

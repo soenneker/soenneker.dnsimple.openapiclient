@@ -9484,6 +9484,7 @@
           "FRA"
         ],
         "type": "string",
+        "description": "The code of a region. \u0060FRA\u0060 is retired. You can\u0027t assign a record to \u0060FRA\u0060, but a record that is already assigned to it keeps it until DNSimple moves the record to \u0060AMS\u0060.",
         "x-ms-enum": {
           "name": "ZoneRecordRegion",
           "modelAsString": false,
