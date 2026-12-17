@@ -2,7 +2,7 @@
   "descriptionHash": "A56DEB23E1C84FB533B0CE227B3FC2BAE406C0DA5E03D55DBB584D470992404DC6CD863490CDAE8813BDFD9C7DC51A3467E31CBCEC7EA2734662E816851F1CDA",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "DNSimpleOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.DNSimple.OpenApiClient",
